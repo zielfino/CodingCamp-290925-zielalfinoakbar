@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>CodingCamp-290925-zielalfinoakbar</title>
+
+        <!-- Tailwind CDN -->
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+            extend: {
+                fontFamily: {
+                poppins: ['Poppins', 'sans-serif'],
+                outfit: ['Outfit', 'sans-serif'],
+                },
+            },
+            },
+        }
+        </script>
+        <!-- Iconify CDN -->
+        <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+        <!-- Google Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    </head>
+    
+    <body class="w-full h-full min-h-[100dvh] flex flex-col items-center justify-center text-zinc-900 dark:text-white bg-neutral-200 dark:bg-zinc-900 font-poppins">
+
+        <!-- Credit -->
+        <section class="fixed top-4 left-4 text-sm opacity-50 z-50">
+            Created by Ziel Alfino Akbar
+        </section>
+
+
+
+        <!-- Theme Toggle Button -->
+        <section class="fixed top-4 right-4 text-sm">
+            <button id="theme-toggle" class="group w-10 aspect-square rounded-full flex justify-center items-center text-yellow-500 dark:text-yellow-400 transition-all
+            focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:bg-sky-500/20 focus:outline-none">
+                <!-- Icon -->
+            </button>
+        </section>
+
+
+
+        <!-- To Do List -->
+        <div class="pb-12 pt-16">
+            <div class="min-w-[800px] py-12 rounded-2xl flex flex-col justify-center items-center
+            bg-neutral-200 text-neutral-600 shadow-[inset_8px_8px_16px_#b3b3b3,inset_-8px_-8px_16px_#ffffff]
+            dark:bg-zinc-900  dark:text-zinc-400 dark:shadow-[inset_8px_8px_16px_#0a0a0a,inset_-8px_-8px_16px_#222222]">
+
+
+                <!-- Header -->
+                <div>
+                    <h1 class="text-4xl font-outfit font-bold tracking-tight">To Do List</h1>
+                    <p class="text-sm font-semibold tracking-wider opacity-50">RevoU Mini Project</p>
+                </div>
+
+
+                <!-- Input Task -->
+                <div class="flex space-x-6 mt-6 w-[700px]">
+
+                    <!-- Task Input -->
+                    <div class="relative w-full mt-8 rounded-lg
+                    shadow-[6px_6px_12px_#b3b3b3,_-6px_-6px_12px_#ffffff] dark:shadow-[6px_6px_12px_#0a0a0a,_-6px_-6px_12px_#222222]">
+                        <input list="task-suggestions" type="text" id="taskInput" placeholder="Task" 
+                        class="py-2 px-3 w-full h-full focus:outline-none peer placeholder-transparent bg-transparent">
+                        <label onclick="document.getElementById('taskInput').focus()" for="taskInput" 
+                        class="absolute font-semibold font-outfit 
+                        left-0 -top-[1.5em] transition-all opacity-100
+                        peer-placeholder-shown:top-[0.5em] peer-placeholder-shown:left-[0.75em] peer-placeholder-shown:opacity-30">
+                            Task
+                        </label>
+                        <datalist id="task-suggestions">
+                            <option value="Homework">
+                            <option value="do laundry">
+                            <option value="Clean the house">
+                        </datalist>
+                    </div>
+
+                    <!-- Due Date Input -->
+                    <div class="relative mt-8 rounded-lg
+                    shadow-[6px_6px_12px_#b3b3b3,_-6px_-6px_12px_#ffffff] dark:shadow-[6px_6px_12px_#0a0a0a,_-6px_-6px_12px_#222222]">
+                        <input type="date" id="dueDateInput" placeholder="Due Date" 
+                        class="py-2 px-3 focus:outline-none peer placeholder-transparent bg-transparent">
+                        <label onclick="document.getElementById('dueDateInput').focus()" for="dueDateInput" 
+                        class="absolute font-semibold font-outfit 
+                        left-0 -top-[1.5em] transition-all opacity-100
+                        peer-placeholder-shown:top-[0.5em] peer-placeholder-shown:left-[0.75em] peer-placeholder-shown:opacity-30">
+                            Due Date
+                        </label>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button id="addTaskBtn" class="aspect-square w-10 h-10 mt-8 rounded-lg flex justify-center items-center 
+                    shadow-[6px_6px_12px_#b3b3b3,_-6px_-6px_12px_#ffffff] active:shadow-[inset_6px_6px_12px_#b3b3b3,inset_-6px_-6px_12px_#ffffff]
+                    dark:shadow-[6px_6px_12px_#0a0a0a,_-6px_-6px_12px_#222222] dark:active:shadow-[inset_6px_6px_12px_#0a0a0a,inset_-6px_-6px_12px_#222222]">
+                        <iconify-icon icon="mdi:plus" class="text-2xl text-zinc-600"></iconify-icon>
+                    </button>
+
+                </div>
+
+
+                <!-- Sort Task -->
+                <div class="flex space-x-6 mt-6 w-[700px] whitespace-nowrap">
+
+                    <!-- Filter -->
+                    <div class="flex items-center gap-2">
+                        <label for="filterStatus" class="font-semibold font-outfit">Filter By:</label>
+                        <select id="filterStatus" class="py-2 px-3 w-[140px] h-full focus:outline-none rounded-lg bg-transparent appearance-none
+                        shadow-[6px_6px_12px_#b3b3b3,_-6px_-6px_12px_#ffffff] dark:shadow-[6px_6px_12px_#0a0a0a,_-6px_-6px_12px_#222222]">
+                            <option class="text-zinc-900 bg-white" value="all">All</option>
+                            <option class="text-zinc-900 bg-white" value="not-started">Not Started</option>
+                            <option class="text-zinc-900 bg-white" value="in-progress">In Progress</option>
+                            <option class="text-zinc-900 bg-white" value="done">Done</option>
+                        </select>
+                    </div>
+
+                    <!-- Sort -->
+                    <div class="flex items-center gap-2">
+                        <div class="font-semibold font-outfit">Sort By:</div>
+                        <div class="flex gap-4">
+                            <button id="sortByName" class="py-2 px-3 rounded-lg flex justify-center items-center 
+                            shadow-[6px_6px_12px_#b3b3b3,_-6px_-6px_12px_#ffffff] active:shadow-[inset_6px_6px_12px_#b3b3b3,inset_-6px_-6px_12px_#ffffff]
+                            dark:shadow-[6px_6px_12px_#0a0a0a,_-6px_-6px_12px_#222222] dark:active:shadow-[inset_6px_6px_12px_#0a0a0a,inset_-6px_-6px_12px_#222222]">
+                                Name
+                            </button>
+                            <button id="sortByDate"" class="py-2 px-3 rounded-lg flex justify-center items-center 
+                            shadow-[6px_6px_12px_#b3b3b3,_-6px_-6px_12px_#ffffff] active:shadow-[inset_6px_6px_12px_#b3b3b3,inset_-6px_-6px_12px_#ffffff]
+                            dark:shadow-[6px_6px_12px_#0a0a0a,_-6px_-6px_12px_#222222] dark:active:shadow-[inset_6px_6px_12px_#0a0a0a,inset_-6px_-6px_12px_#222222]">
+                                Due Date
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Delete All-->
+                    <div class="w-full flex justify-end">
+                        <button id="deleteAllBtn"" class="py-2 px-3 rounded-lg flex justify-center items-center text-white font-semibold tracking-wide
+                        bg-red-400 dark:bg-red-600/40 active:bg-neutral-200 active:text-zinc-900 active:dark:bg-zinc-900 active:dark:text-white
+                        shadow-[6px_6px_12px_#b3b3b3,_-6px_-6px_12px_#ffffff] active:shadow-[inset_6px_6px_12px_#b3b3b3,inset_-6px_-6px_12px_#ffffff]
+                        dark:shadow-[6px_6px_12px_#0a0a0a,_-6px_-6px_12px_#222222] dark:active:shadow-[inset_6px_6px_12px_#0a0a0a,inset_-6px_-6px_12px_#222222]">
+                            Delete All
+                        </button>
+                    </div>
+
+                </div>
+
+
+                <!-- Task List -->
+                <div class="mt-6 w-[700px]">
+
+                    <table class="min-w-full ">
+                        <thead>
+                            <tr class="text-center text-sm font-semibold font-outfit rounded-lg
+                            shadow-[6px_6px_12px_#b3b3b3,_-6px_-6px_12px_#ffffff] dark:shadow-[6px_6px_12px_#0a0a0a,_-6px_-6px_12px_#222222]">
+                                <th class="py-3 px-4">TASK</th>
+                                <th class="py-3 px-4">DUE DATE</th>
+                                <th class="py-3 px-4">STATUS</th>
+                                <th class=""></th>
+                            </tr>
+                        </thead>
+                        <tbody id="taskList" class="min-w-full max-h-[16px]">
+                            <!-- Task items -->
+                        </tbody>
+                    </table>
+                    <div id="noTasksMessage" class="h-64 text-center font-outfit text-lg opacity-50 flex justify-center items-center h-full">No task found</div>
+                    
+                </div>
+                
+            </div>
+        </div>
+
+
+        <!-- Js -->
+        <script src="./js/script.js"></script>
+    </body>
+</html>
